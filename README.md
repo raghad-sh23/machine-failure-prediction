@@ -33,6 +33,52 @@ The dataset is synthetic and designed to represent realistic industrial operatin
 
 **Source:** [UCI Machine Learning Repository](https://doi.org/10.24432/C5HS5C)
 
+## Data Codebook
+
+### Original Predictor Variables
+
+| Variable | Data Type | Unit | Description |
+|---|---|---|---|
+| Type | Categorical | L, M, H | Product quality category: low, medium, or high. |
+| Air temperature | Continuous | Kelvin (K) | Temperature of the surrounding air. |
+| Process temperature | Continuous | Kelvin (K) | Temperature during machine operation. |
+| Rotational speed | Discrete numeric | rpm | Rotational speed of the machine. |
+| Torque | Continuous | Nm | Rotational force applied during operation. |
+| Tool wear | Discrete numeric | Minutes | Accumulated tool usage time. |
+
+### Engineered Predictor Variables
+
+| Variable | Data Type | Unit | Description |
+|---|---|---|---|
+| Temperature Difference | Continuous | K | Process temperature minus air temperature. |
+| Mechanical Power | Continuous | Watts (W) | Torque multiplied by angular speed in radians per second. |
+| Wear-Torque Interaction | Continuous | min × Nm | Tool wear multiplied by torque. |
+| Wear-Speed Interaction | Discrete numeric | min × rpm | Tool wear multiplied by rotational speed. |
+
+### Target Variable
+
+| Variable | Data Type | Values | Description |
+|---|---|---|---|
+| Machine failure | Binary categorical | 0, 1 | Indicates whether a machine failure occurred: 0 = No Failure, 1 = Failure. |
+
+### Excluded Variables
+
+| Variable | Description | Reason for Exclusion |
+|---|---|---|
+| UDI | Unique record identifier | Identifier with no meaningful operational information. |
+| Product ID | Unique product identifier | Identifier rather than an operational measurement. |
+| TWF | Tool Wear Failure | Potential target leakage. |
+| HDF | Heat Dissipation Failure | Potential target leakage. |
+| PWF | Power Failure | Potential target leakage. |
+| OSF | Overstrain Failure | Potential target leakage. |
+| RNF | Random Failure | Potential target leakage. |
+
+### Feature Encoding
+
+The categorical product type variable was converted into numerical form using one-hot encoding. Two binary columns, Type_L and Type_M, were retained, with Type_H serving as the reference category.
+
+The final modeling dataset contains 11 encoded predictor columns representing six original predictors and four engineered predictors, along with one binary target variable.
+
 ## Methodology
 
 1. Data loading and inspection
